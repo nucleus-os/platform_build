@@ -1344,7 +1344,8 @@ def WriteOtacerts(output_dir, filename, keys):
   temp_file = io.BytesIO()
   certs_zip = zipfile.ZipFile(temp_file, "w", allowZip64=True)
   for k in keys:
-    common.ZipWrite(certs_zip, k)
+    with open(k, "rb") as cert:
+      common.ZipWriteStr(certs_zip, os.path.basename(k), cert.read())
   common.ZipClose(certs_zip)
   WriteOutputData(output_dir, filename, temp_file.getvalue())
 
